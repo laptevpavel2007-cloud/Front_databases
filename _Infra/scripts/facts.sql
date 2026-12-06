@@ -71,8 +71,10 @@ begin
         storages_id bigint,
         product_id bigint,
         date_id bigint,
+        ticket_number int,
         price float,
-        amount float);
+        amount float,
+        header text);
 
         comment on table sale_facts is 'Факты по продажам';
 
@@ -81,30 +83,6 @@ begin
         add constraint fk_sale_facts_companies foreign key (companies_id) references dim_companies(id),
         add constraint fk_sale_facts_storages foreign key (storages_id) references dim_storages(id),
         add constraint fk_sale_facts_product foreign key (product_id) references dim_products(id);
-
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 4531),(select id from dim_data where '2022-02-12' between start_m and finish_m),50.00,50.00);     
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-12' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-13' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-13' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-13' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-13' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-13' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 4528),(select id from dim_data where '2022-02-13' between start_m and finish_m),50.00,50.00);     
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-13' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-14' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 4528),(select id from dim_data where '2022-02-14' between start_m and finish_m),42.50,42.50);     
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-14' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 4531),(select id from dim_data where '2022-02-14' between start_m and finish_m),45.00,45.00);     
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-15' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-15' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-15' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-16' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-16' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-16' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-16' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-16' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 7316),(select id from dim_data where '2022-02-16' between start_m and finish_m),0.00,0.00);       
-        insert into sale_facts (companies_id, storages_id, product_id, date_id, price, amount) values ((select id from dim_companies where external_id = 6),(select id from dim_storages where external_id = 41),(select id from dim_products where external_id = 4528),(select id from dim_data where '2022-02-17' between start_m and finish_m),50.00,50.00);     
 
     end;
 
@@ -116,41 +94,10 @@ begin
             id bigint default nextval('seq_personnel_facts'),
             employee_id bigint,
             job_id integer,
-            work_start timestamp,
-            work_end timestamp,
-            date_add timestamp default now(),
             date_id bigint);
             comment on table personnel_facts is 'Факты по персоналу';
             
             alter table personnel_facts add constraint pk_personnel_facts primary key (id);
-
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1045),null,'2022-01-01 11:52:36','2022-01-01 20:15:30',(select id from dim_data where '2022-01-01' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1044),null,'2022-01-01 11:52:42','2022-01-01 20:15:34',(select id from dim_data where '2022-01-01' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1052),null,'2022-01-01 11:53:47','2022-01-01 20:15:25',(select id from dim_data where '2022-01-01' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 975),null,'2022-01-01 12:00:23','2022-01-01 20:15:40',(select id from dim_data where '2022-01-01' between start_m and finish_m)); 
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1029),null,'2022-01-01 12:28:32',null,(select id from dim_data where '2022-01-01' between start_m and finish_m));                 
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1029),null,'2022-01-02 09:33:05','2022-01-02 21:17:33',(select id from dim_data where '2022-01-02' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1047),null,'2022-01-02 09:41:55','2022-01-02 23:00:22',(select id from dim_data where '2022-01-02' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 975),null,'2022-01-02 09:57:40','2022-01-02 23:00:27',(select id from dim_data where '2022-01-02' between start_m and finish_m)); 
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1004),null,'2022-01-02 10:02:10','2022-01-02 23:00:31',(select id from dim_data where '2022-01-02' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1055),null,'2022-01-02 10:08:30','2022-01-02 23:00:35',(select id from dim_data where '2022-01-02' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1008),null,'2022-01-02 17:46:15','2022-01-02 21:26:10',(select id from dim_data where '2022-01-02' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1047),null,'2022-01-03 09:40:15','2022-01-03 23:19:09',(select id from dim_data where '2022-01-03' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1052),null,'2022-01-03 09:40:55','2022-01-03 22:10:40',(select id from dim_data where '2022-01-03' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1020),null,'2022-01-03 09:52:23','2022-01-03 23:19:23',(select id from dim_data where '2022-01-03' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1004),null,'2022-01-03 10:50:29','2022-01-03 23:19:19',(select id from dim_data where '2022-01-03' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1055),null,'2022-01-03 13:00:49','2022-01-03 13:01:27',(select id from dim_data where '2022-01-03' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1047),null,'2022-01-04 09:40:19','2022-01-04 23:06:34',(select id from dim_data where '2022-01-04' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1020),null,'2022-01-04 09:45:03','2022-01-04 23:06:41',(select id from dim_data where '2022-01-04' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1044),null,'2022-01-04 09:51:45','2022-01-04 23:06:48',(select id from dim_data where '2022-01-04' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1045),null,'2022-01-04 09:51:50','2022-01-04 23:06:54',(select id from dim_data where '2022-01-04' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1029),null,'2022-01-05 09:31:27','2022-01-05 20:59:02',(select id from dim_data where '2022-01-05' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1044),null,'2022-01-05 09:35:06','2022-01-05 23:05:30',(select id from dim_data where '2022-01-05' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1045),null,'2022-01-05 09:35:14','2022-01-05 23:05:39',(select id from dim_data where '2022-01-05' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 975),null,'2022-01-05 09:57:08','2022-01-05 23:05:34',(select id from dim_data where '2022-01-05' between start_m and finish_m)); 
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1055),null,'2022-01-05 10:01:48','2022-01-05 23:05:15',(select id from dim_data where '2022-01-05' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1029),null,'2022-01-06 09:31:45','2022-01-06 20:40:18',(select id from dim_data where '2022-01-06' between start_m and finish_m));
-        insert into personnel_facts (employee_id, job_id, work_start, work_end, date_id) values ((select id from dim_employees where external_id = 1008),null,'2022-01-06 09:45:44','2022-01-06 22:15:12',(select id from dim_data where '2022-01-06' between start_m and finish_m));
 
     end;
 
